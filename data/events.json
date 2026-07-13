@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1117,
+    "name": "Festival Folclorico Internacional",
+    "address": "Los Huasos #2233",
+    "country": "CL",
+    "city": "Temuco",
+    "producer": "Gamboa Producciones",
+    "startDate": "2025-09-15T10:00",
+    "endDate": "2025-09-21T17:00",
+    "status": "pending",
+    "registeredAt": "2026-07-13T22:03:25.425Z"
+  },
+  {
+    "id": 1118,
+    "name": "Expo Musica Global",
+    "address": "Av. Corrientes 1200",
+    "country": "AR",
+    "city": "Buenos Aires",
+    "producer": "Andes Live",
+    "startDate": "2025-10-01T18:00",
+    "endDate": "2025-10-03T23:00",
+    "status": "started",
+    "registeredAt": "2026-07-13T22:03:25.566Z"
+  },
+  {
+    "id": 1119,
+    "name": "Alejandro Waiz",
+    "address": "Monjitas 767",
+    "country": "CL",
+    "city": "Santiago",
+    "producer": "Gamboa Producciones",
+    "startDate": "2026-07-15T21:56",
+    "endDate": "2026-07-16T18:53",
+    "status": "pending",
+    "registeredAt": "2026-07-13T22:53:53.832Z"
+  }
+]

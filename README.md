@@ -1,80 +1,113 @@
-# Global Events
+# West Panoramix
 
-Aplicación React para la gestión inicial de acceso a un panel privado de una productora internacional de eventos. Incluye autenticación local con backend Express y autenticación cloud con Google mediante Firebase Authentication.
+Aplicación Next.js para la gestión interna de eventos internacionales de West Panoramix. Integra los requerimientos de Semana 6 y Semana 8 en una sola entrega: formularios validados, API REST interna, SSR, carga diferida, skeleton loaders e internacionalización.
 
 ## Tecnologías
 
-- React
-- Vite
-- React Router DOM
-- Context API
-- Firebase Authentication
-- Node.js
-- Express
+- Next.js 15 (App Router)
+- React 19
+- TypeScript
+- React Hook Form
+- react-i18next
+- CSS global
+- Persistencia simulada en `data/events.json`
 
-## Instalación del frontend
+## Requerimientos Semana 6
+
+- Registro, listado y eliminación de eventos
+- ID correlativo automático
+- Validaciones con React Hook Form
+- País/ciudad dependientes
+- Estado del evento con radio buttons
+- Fecha de registro automática
+- API REST interna (`GET`, `POST`, `DELETE`)
+- SSR en páginas principales
+- Filtro por perfil administrativo/productora
+
+## Requerimientos Semana 8
+
+- `next/dynamic` para componentes diferidos
+- Lazy loading de listados y paneles
+- Skeleton loaders con espera simulada de 3 segundos
+- Internacionalización español/inglés con `react-i18next`
+- Validaciones y mensajes localizados
+- Formateo de fechas según país/idioma
+
+## Instalación
 
 ```bash
 npm install
+```
+
+## Ejecución
+
+```bash
 npm run dev
 ```
 
-El frontend queda disponible normalmente en `http://localhost:5173`.
+Abrir `http://localhost:3000`.
 
-## Instalación del backend local
-
-```bash
-cd server
-npm install
-npm run dev
-```
-
-El backend queda disponible en `http://localhost:4000`.
-
-## Configuración de Firebase
-
-Crear un archivo `.env` en la raíz usando `.env.example` como base:
+## Build
 
 ```bash
-VITE_API_URL=http://localhost:4000
-VITE_FIREBASE_API_KEY=tu_api_key
-VITE_FIREBASE_AUTH_DOMAIN=tu_auth_domain
-VITE_FIREBASE_PROJECT_ID=tu_project_id
-VITE_FIREBASE_APP_ID=tu_app_id
+npm run build
+npm start
 ```
 
-En Firebase Console se debe habilitar Authentication con el proveedor Google. La aplicación permite cuentas cuyo correo termine en:
+## Endpoints API
 
-- `@duocuc.cl`
-- `@globalevents.cl`
-- `@gmail.com`
+- `GET /api/events` — listar eventos
+- `POST /api/events` — crear evento
+- `DELETE /api/events/[id]` — eliminar evento
 
-## Usuarios locales de prueba
+## Cómo probar
 
-- `admin@globalevents.cl` / `Admin123`
-- `productor@globalevents.cl` / `Productor123`
+### Formulario
 
-## Flujo de autenticación local
+1. Ir a `/eventos/nuevo`
+2. Completar nombre, dirección, país, ciudad, productora, fechas y estado
+3. Guardar
+4. Verificar redirección a `/eventos` y mensaje de éxito
 
-El formulario de acceso envía correo y contraseña al endpoint `POST /api/login`. Si las credenciales son válidas, el backend devuelve los datos básicos del usuario, su rol, `authProvider: "local"` y un token simple de sesión. La contraseña no se guarda en el navegador ni se muestra en pantalla.
+### Idioma
 
-## Flujo de autenticación cloud
+Usar el selector del header para cambiar entre español e inglés. Labels, botones, estados y errores deben actualizarse.
 
-El botón de Google abre el flujo de Firebase Authentication. Al volver, la app toma los datos básicos del usuario y valida el dominio del correo. Si el dominio no está permitido, se cierra la sesión de Firebase y se vuelve al home.
+### Perfil administrativo/productora
 
-## Cierre de sesión
+En `/eventos`, cambiar el selector de perfil:
 
-El botón `Cerrar sesión` limpia la sesión activa del contexto, elimina datos relacionados del almacenamiento del navegador, cierra Firebase si corresponde y redirige al home.
+- `Administrativo`: muestra todos los eventos
+- Productora específica: muestra solo eventos asociados
+
+### Skeleton loaders
+
+Al entrar a `/eventos` o `/productora`, el listado muestra skeleton durante 3 segundos antes de renderizar datos.
+
+### SSR
+
+Las páginas `/`, `/eventos`, `/eventos/nuevo` y `/productora` obtienen datos iniciales desde el servidor mediante `getEvents()`.
+
+## Productoras sugeridas
+
+- Gamboa Producciones
+- Andes Live
+- Nova Stage
+- Pacífico Eventos
+
+## Persistencia simulada
+
+Los eventos se guardan en `data/events.json` a través de `src/lib/eventsStore.ts`. La UI consume la API y no accede directamente al archivo.
 
 ## Evidencias sugeridas
 
-- Home con panel de acceso.
-- Login local exitoso con usuario administrador o productor.
-- Dashboard en `/bienvenida` mostrando nombre, email, tipo de acceso y rol.
-- Login con Google autorizado.
-- Mensaje de error con dominio no autorizado.
-- Redirección al home después de cerrar sesión.
-- Intento de abrir `/bienvenida` sin sesión activa.
+- Home con métricas
+- Listado con skeleton y tabla
+- Formulario con errores localizados
+- Cambio de idioma
+- Filtro por productora
+- Eliminación con confirmación
+- Build exitoso
 
 ## Repositorio
 
