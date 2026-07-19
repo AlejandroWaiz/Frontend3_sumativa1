@@ -3,6 +3,7 @@ export const PRODUCERS = [
   'Andes Live',
   'Nova Stage',
   'Pacífico Eventos',
+  'West Panoramix',
 ] as const
 
 export const COUNTRIES = [
@@ -18,7 +19,7 @@ export const CITIES_BY_COUNTRY: Record<string, string[]> = {
   AR: ['Buenos Aires', 'Córdoba', 'Mendoza'],
   MX: ['Ciudad de México', 'Guadalajara', 'Monterrey'],
   ES: ['Madrid', 'Barcelona', 'Valencia'],
-  US: ['Miami', 'Nueva York', 'Los Ángeles'],
+  US: ['Miami', 'New York', 'Los Angeles'],
 }
 
 export const LOCALE_BY_COUNTRY: Record<string, string> = {

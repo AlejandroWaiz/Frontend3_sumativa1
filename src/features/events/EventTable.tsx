@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { useTranslation } from 'react-i18next'
 import StatusBadge from '@/components/StatusBadge'
 import { COUNTRIES } from '@/lib/countries'
@@ -9,6 +10,7 @@ import type { Event } from '@/types/event'
 type EventTableProps = {
   events: Event[]
   selectedId: number | null
+  canManage: boolean
   onSelect: (id: number) => void
   onDelete: (id: number) => void
 }
@@ -16,6 +18,7 @@ type EventTableProps = {
 export default function EventTable({
   events,
   selectedId,
+  canManage,
   onSelect,
   onDelete,
 }: EventTableProps) {
@@ -35,7 +38,7 @@ export default function EventTable({
             <th>{t('events.end')}</th>
             <th>{t('events.registeredAt')}</th>
             <th>{t('events.status')}</th>
-            <th aria-label="Actions" />
+            {canManage && <th aria-label={t('events.actions')} />}
           </tr>
         </thead>
         <tbody>
@@ -49,7 +52,7 @@ export default function EventTable({
               <tr
                 key={event.id}
                 className={isSelected ? 'is-selected' : undefined}
-                onClick={() => onSelect(event.id)}
+                onClick={canManage ? () => onSelect(event.id) : undefined}
               >
                 <td>{event.id}</td>
                 <td>{event.name}</td>
@@ -72,28 +75,40 @@ export default function EventTable({
                 <td>
                   <StatusBadge status={event.status} />
                 </td>
-                <td className="event-table__actions">
-                  <button
-                    type="button"
-                    className="button button--ghost button--small"
-                    onClick={(clickEvent) => {
-                      clickEvent.stopPropagation()
-                      onSelect(event.id)
-                    }}
-                  >
-                    {isSelected ? t('events.selected') : t('events.select')}
-                  </button>
-                  <button
-                    type="button"
-                    className="button button--danger button--small"
-                    onClick={(clickEvent) => {
-                      clickEvent.stopPropagation()
-                      onDelete(event.id)
-                    }}
-                  >
-                    {t('events.delete')}
-                  </button>
-                </td>
+                {canManage && (
+                  <td className="event-table__actions">
+                    <button
+                      type="button"
+                      className="button button--ghost button--small"
+                      aria-pressed={isSelected}
+                      onClick={(clickEvent) => {
+                        clickEvent.stopPropagation()
+                        onSelect(event.id)
+                      }}
+                    >
+                      {isSelected ? t('events.selected') : t('events.select')}
+                    </button>
+                    <Link
+                      href={`/eventos/${event.id}/editar`}
+                      className="button button--ghost button--small"
+                      onClick={(clickEvent) => clickEvent.stopPropagation()}
+                      aria-label={`${t('events.edit')} ${event.name}`}
+                    >
+                      {t('events.edit')}
+                    </Link>
+                    <button
+                      type="button"
+                      className="button button--danger button--small"
+                      aria-label={`${t('events.delete')} ${event.name}`}
+                      onClick={(clickEvent) => {
+                        clickEvent.stopPropagation()
+                        onDelete(event.id)
+                      }}
+                    >
+                      {t('events.delete')}
+                    </button>
+                  </td>
+                )}
               </tr>
             )
           })}

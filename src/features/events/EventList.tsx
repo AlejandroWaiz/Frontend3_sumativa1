@@ -1,13 +1,13 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import dynamic from 'next/dynamic'
 import { useTranslation } from 'react-i18next'
 import SkeletonCard from '@/components/SkeletonCard'
 import EventFilters from './EventFilters'
-import { filterEventsByProfile } from '@/lib/formatters'
+import { useAuth } from '@/features/auth/AuthContext'
 import { deleteEvent as deleteEventRequest } from '@/services/eventsApi'
-import type { Event } from '@/types/event'
+import type { Event, EventStatus } from '@/types/event'
 
 const EventTable = dynamic(() => import('./EventTable'), {
   loading: () => (
@@ -19,35 +19,33 @@ const EventTable = dynamic(() => import('./EventTable'), {
   ),
 })
 
-const LOADING_DELAY = 3000
+export type StatusFilter = 'all' | EventStatus
 
 type EventListProps = {
   initialEvents: Event[]
-  initialProfile?: string
-  showFilters?: boolean
 }
 
-export default function EventList({
-  initialEvents,
-  initialProfile = 'admin',
-  showFilters = true,
-}: EventListProps) {
+export default function EventList({ initialEvents }: EventListProps) {
   const { t } = useTranslation()
+  const { role, producer } = useAuth()
   const [events, setEvents] = useState(initialEvents)
-  const [profile, setProfile] = useState(initialProfile)
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>('all')
   const [selectedId, setSelectedId] = useState<number | null>(null)
-  const [loading, setLoading] = useState(true)
   const [feedback, setFeedback] = useState('')
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoading(false), LOADING_DELAY)
-    return () => window.clearTimeout(timer)
-  }, [])
+  const canManage = role === 'admin'
 
-  const visibleEvents = useMemo(
-    () => filterEventsByProfile(events, profile),
-    [events, profile],
-  )
+  const visibleEvents = useMemo(() => {
+    const scoped = canManage
+      ? events
+      : events.filter((event) => event.producer === producer)
+
+    if (statusFilter === 'all') {
+      return scoped
+    }
+
+    return scoped.filter((event) => event.status === statusFilter)
+  }, [events, canManage, producer, statusFilter])
 
   function handleSelect(id: number) {
     setSelectedId(id)
@@ -78,24 +76,17 @@ export default function EventList({
 
   return (
     <section className="event-list-panel">
-      {showFilters && (
-        <EventFilters profile={profile} onProfileChange={setProfile} />
-      )}
+      <EventFilters value={statusFilter} onChange={setStatusFilter} />
 
       {feedback && <p className="feedback feedback--error">{feedback}</p>}
 
-      {loading ? (
-        <div className="skeleton-grid" aria-live="polite">
-          {Array.from({ length: 3 }).map((_, index) => (
-            <SkeletonCard key={index} />
-          ))}
-        </div>
-      ) : visibleEvents.length === 0 ? (
+      {visibleEvents.length === 0 ? (
         <p className="empty-state">{t('events.empty')}</p>
       ) : (
         <EventTable
           events={visibleEvents}
           selectedId={selectedId}
+          canManage={canManage}
           onSelect={handleSelect}
           onDelete={handleDelete}
         />

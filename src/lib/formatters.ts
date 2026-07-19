@@ -65,17 +65,6 @@ export function toDateTimeLocalValue(value: string): string {
   return local.toISOString().slice(0, 16)
 }
 
-export function filterEventsByProfile<T extends { producer: string }>(
-  events: T[],
-  profile: string,
-): T[] {
-  if (profile === 'admin') {
-    return events
-  }
-
-  return events.filter((event) => event.producer === profile)
-}
-
 export function countByStatus<T extends { status: string }>(
   events: T[],
   status: string,

@@ -8,22 +8,14 @@ import type { Event } from '@/types/event'
 
 type EventCardProps = {
   event: Event
-  selected: boolean
-  onSelect: (id: number) => void
-  onDelete: (id: number) => void
 }
 
-export default function EventCard({
-  event,
-  selected,
-  onSelect,
-  onDelete,
-}: EventCardProps) {
+export default function EventCard({ event }: EventCardProps) {
   const { t, i18n } = useTranslation()
   const countryLabel = COUNTRIES.find((country) => country.code === event.country)
 
   return (
-    <article className={`event-card ${selected ? 'is-selected' : ''}`}>
+    <article className="event-card">
       <div className="event-card__head">
         <div>
           <span className="event-card__id">
@@ -41,9 +33,7 @@ export default function EventCard({
         </div>
         <div>
           <dt>{t('events.country')}</dt>
-          <dd>
-            {countryLabel ? t(countryLabel.labelKey) : event.country}
-          </dd>
+          <dd>{countryLabel ? t(countryLabel.labelKey) : event.country}</dd>
         </div>
         <div>
           <dt>{t('events.city')}</dt>
@@ -51,36 +41,17 @@ export default function EventCard({
         </div>
         <div>
           <dt>{t('events.start')}</dt>
-          <dd>
-            {formatDateTime(event.startDate, i18n.language, event.country)}
-          </dd>
+          <dd>{formatDateTime(event.startDate, i18n.language, event.country)}</dd>
         </div>
         <div>
           <dt>{t('events.end')}</dt>
-          <dd>
-            {formatDateTime(event.endDate, i18n.language, event.country)}
-          </dd>
+          <dd>{formatDateTime(event.endDate, i18n.language, event.country)}</dd>
         </div>
         <div>
           <dt>{t('events.registeredAt')}</dt>
-          <dd>
-            {formatDateTime(event.registeredAt, i18n.language, event.country)}
-          </dd>
+          <dd>{formatDateTime(event.registeredAt, i18n.language, event.country)}</dd>
         </div>
       </dl>
-
-      <div className="event-card__actions">
-        <button type="button" className="button button--ghost" onClick={() => onSelect(event.id)}>
-          {selected ? t('events.selected') : t('events.select')}
-        </button>
-        <button
-          type="button"
-          className="button button--danger"
-          onClick={() => onDelete(event.id)}
-        >
-          {t('events.delete')}
-        </button>
-      </div>
     </article>
   )
 }

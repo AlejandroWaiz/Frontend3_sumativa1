@@ -9,6 +9,8 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@azure/msal-browser": "^5.17.1",
+    "@azure/msal-react": "^5.5.3",
     "i18next": "^25.5.2",
     "next": "^15.5.3",
     "react": "^19.1.1",

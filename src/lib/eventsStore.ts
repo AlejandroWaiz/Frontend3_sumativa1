@@ -33,6 +33,34 @@ export async function getEvents(): Promise<Event[]> {
   return events.sort((a, b) => b.id - a.id)
 }
 
+export async function getEventById(id: number): Promise<Event | null> {
+  const events = await readEventsFile()
+  return events.find((event) => event.id === id) ?? null
+}
+
+export async function updateEvent(
+  id: number,
+  payload: CreateEventPayload,
+): Promise<Event | null> {
+  const events = await readEventsFile()
+  const index = events.findIndex((event) => event.id === id)
+
+  if (index === -1) {
+    return null
+  }
+
+  const updated: Event = {
+    ...events[index],
+    ...payload,
+    id: events[index].id,
+    registeredAt: events[index].registeredAt,
+  }
+
+  events[index] = updated
+  await writeEventsFile(events)
+  return updated
+}
+
 export async function createEvent(payload: CreateEventPayload): Promise<Event> {
   const events = await readEventsFile()
   const nextId =

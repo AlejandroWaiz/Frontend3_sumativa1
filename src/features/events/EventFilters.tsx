@@ -1,33 +1,28 @@
 'use client'
 
 import { useTranslation } from 'react-i18next'
-import { PRODUCERS } from '@/lib/countries'
+import type { StatusFilter } from './EventList'
 
 type EventFiltersProps = {
-  profile: string
-  onProfileChange: (value: string) => void
+  value: StatusFilter
+  onChange: (value: StatusFilter) => void
 }
 
-export default function EventFilters({
-  profile,
-  onProfileChange,
-}: EventFiltersProps) {
+export default function EventFilters({ value, onChange }: EventFiltersProps) {
   const { t } = useTranslation()
 
   return (
     <div className="event-filters">
-      <label htmlFor="profile-select">{t('events.profile')}</label>
+      <label htmlFor="status-filter">{t('events.filterStatus')}</label>
       <select
-        id="profile-select"
-        value={profile}
-        onChange={(event) => onProfileChange(event.target.value)}
+        id="status-filter"
+        value={value}
+        onChange={(event) => onChange(event.target.value as StatusFilter)}
       >
-        <option value="admin">{t('events.admin')}</option>
-        {PRODUCERS.map((producer) => (
-          <option key={producer} value={producer}>
-            {producer}
-          </option>
-        ))}
+        <option value="all">{t('events.statusAll')}</option>
+        <option value="pending">{t('status.pending')}</option>
+        <option value="started">{t('status.started')}</option>
+        <option value="finished">{t('status.finished')}</option>
       </select>
     </div>
   )

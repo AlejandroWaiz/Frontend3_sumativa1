@@ -1,38 +1,50 @@
 [
   {
     "id": 1117,
-    "name": "Festival Folclorico Internacional",
-    "address": "Los Huasos #2233",
+    "name": "Festival Folclórico Internacional",
+    "address": "Av. Alemania 0945",
     "country": "CL",
     "city": "Temuco",
     "producer": "Gamboa Producciones",
     "startDate": "2025-09-15T10:00",
     "endDate": "2025-09-21T17:00",
     "status": "pending",
-    "registeredAt": "2026-07-13T22:03:25.425Z"
+    "registeredAt": "2025-08-01T14:20:00.000Z"
   },
   {
     "id": 1118,
-    "name": "Expo Musica Global",
-    "address": "Av. Corrientes 1200",
-    "country": "AR",
-    "city": "Buenos Aires",
+    "name": "Expo Música Global",
+    "address": "Paseo de la Reforma 222",
+    "country": "MX",
+    "city": "Ciudad de México",
     "producer": "Andes Live",
     "startDate": "2025-10-01T18:00",
     "endDate": "2025-10-03T23:00",
     "status": "started",
-    "registeredAt": "2026-07-13T22:03:25.566Z"
+    "registeredAt": "2025-08-05T09:10:00.000Z"
   },
   {
     "id": 1119,
-    "name": "Alejandro Waiz",
-    "address": "Monjitas 767",
-    "country": "CL",
-    "city": "Santiago",
-    "producer": "Gamboa Producciones",
-    "startDate": "2026-07-15T21:56",
-    "endDate": "2026-07-16T18:53",
+    "name": "Creative Summit Europe",
+    "address": "Gran Vía 41",
+    "country": "ES",
+    "city": "Madrid",
+    "producer": "Nova Stage",
+    "startDate": "2025-11-12T09:30",
+    "endDate": "2025-11-14T18:00",
+    "status": "finished",
+    "registeredAt": "2025-08-08T16:45:00.000Z"
+  },
+  {
+    "id": 1120,
+    "name": "Miami Stage Week",
+    "address": "200 Biscayne Blvd",
+    "country": "US",
+    "city": "Miami",
+    "producer": "Pacífico Eventos",
+    "startDate": "2025-12-05T19:00",
+    "endDate": "2025-12-08T23:30",
     "status": "pending",
-    "registeredAt": "2026-07-13T22:53:53.832Z"
+    "registeredAt": "2025-08-10T11:00:00.000Z"
   }
 ]

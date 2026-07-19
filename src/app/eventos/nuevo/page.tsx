@@ -1,4 +1,5 @@
 import dynamic from 'next/dynamic'
+import ProtectedRoute from '@/features/auth/ProtectedRoute'
 import NewEventContent from './NewEventContent'
 
 const EventForm = dynamic(() => import('@/features/events/EventForm'), {
@@ -13,9 +14,11 @@ const EventForm = dynamic(() => import('@/features/events/EventForm'), {
 
 export default function NewEventPage() {
   return (
-    <section className="form-page">
-      <NewEventContent />
-      <EventForm />
-    </section>
+    <ProtectedRoute allow={['admin']}>
+      <section className="form-page">
+        <NewEventContent />
+        <EventForm />
+      </section>
+    </ProtectedRoute>
   )
 }

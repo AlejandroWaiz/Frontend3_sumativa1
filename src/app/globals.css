@@ -453,6 +453,213 @@ select {
   }
 }
 
+.app-header__end {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 16px;
+  border-left: 1px solid var(--line);
+}
+
+.user-chip__info {
+  display: grid;
+  line-height: 1.2;
+  text-align: right;
+}
+
+.user-chip__info strong {
+  font-size: 0.92rem;
+}
+
+.user-chip__info span {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.user-chip__email {
+  font-size: 0.72rem;
+  opacity: 0.85;
+}
+
+.dashboard-page {
+  display: grid;
+  gap: 24px;
+}
+
+.dashboard-page .summary-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.input--readonly {
+  background: rgba(21, 32, 43, 0.04) !important;
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.landing {
+  min-height: 48vh;
+  display: grid;
+  align-items: center;
+}
+
+.landing__content {
+  max-width: 640px;
+}
+
+.login-page {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+}
+
+.login-card {
+  width: min(440px, 100%);
+  padding: 32px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: 0 18px 60px rgba(21, 32, 43, 0.08);
+}
+
+.login-card h1 {
+  margin: 0 0 8px;
+  font-size: 1.8rem;
+  letter-spacing: -0.03em;
+}
+
+.login-card > p {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.button--microsoft {
+  width: 100%;
+  gap: 12px;
+  background: #2f2f2f;
+  color: #fff;
+}
+
+.button--microsoft:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ms-logo {
+  display: grid;
+  grid-template-columns: repeat(2, 9px);
+  grid-template-rows: repeat(2, 9px);
+  gap: 2px;
+}
+
+.ms-logo i {
+  display: block;
+}
+
+.ms-logo i:nth-child(1) {
+  background: #f25022;
+}
+.ms-logo i:nth-child(2) {
+  background: #7fba00;
+}
+.ms-logo i:nth-child(3) {
+  background: #00a4ef;
+}
+.ms-logo i:nth-child(4) {
+  background: #ffb900;
+}
+
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 16px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.login-dev__hint {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.login-accounts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.login-account {
+  width: 100%;
+  display: grid;
+  gap: 2px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.login-account:hover {
+  border-color: var(--accent);
+}
+
+.login-account__name {
+  font-weight: 800;
+}
+
+.login-account__meta {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.auth-gate {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  min-height: 50vh;
+  color: var(--muted);
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+:focus-visible {
+  outline: 3px solid rgba(139, 79, 47, 0.55);
+  outline-offset: 2px;
+}
+
 @media (max-width: 860px) {
   .app-header__inner,
   .page-header--split {
@@ -461,6 +668,7 @@ select {
   }
 
   .summary-grid,
+  .dashboard-page .summary-grid,
   .form-grid,
   .event-card__meta {
     grid-template-columns: 1fr;
@@ -468,5 +676,9 @@ select {
 
   .app-nav {
     order: 3;
+  }
+
+  .app-header__end {
+    justify-content: space-between;
   }
 }

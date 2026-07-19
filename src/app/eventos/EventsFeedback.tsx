@@ -12,6 +12,8 @@ export default function EventsFeedback() {
   useEffect(() => {
     if (searchParams.get('created') === '1') {
       setMessage(t('events.successCreate'))
+    } else if (searchParams.get('updated') === '1') {
+      setMessage(t('events.successUpdate'))
     }
   }, [searchParams, t])
 

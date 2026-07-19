@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import AppHeader from '@/components/AppHeader'
+import { AuthProvider } from '@/features/auth/AuthProvider'
 import { I18nProvider } from '@/i18n/provider'
 import './globals.css'
 
@@ -17,8 +18,10 @@ export default function RootLayout({
     <html lang="es">
       <body>
         <I18nProvider>
-          <AppHeader />
-          <main className="page-shell">{children}</main>
+          <AuthProvider>
+            <AppHeader />
+            <main className="page-shell">{children}</main>
+          </AuthProvider>
         </I18nProvider>
       </body>
     </html>
